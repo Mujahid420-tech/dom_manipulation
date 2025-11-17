@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <title>Magical Spell Generator</title>
+    <img src="https://www.icegif.com/wp-content/uploads/harry-potter-icegif-30.gif">
+
+    <style>
+        body {
+            font-family: "Georgia", "serif";
+            background-color: darkgrey;
+            color: black;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #ffcc00;
+            text-shadow: 2px 2px #000;
+        }
+        #spellArea {
+            margin-top: 20px;
+            padding: 20px;
+            border: 3px solid #ffcc00;
+            min-height: 60px;
+            font-size: 1.8em;
+            transition: background-color 0.5s ease;
+        }
+        #patronus {
+            margin-top: 20px;
+            font-size: 2em;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .glow {
+            animation: glow 2s ease-in-out infinte alternate;
+        }
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+                opacity: 1;
+            }
+            to {
+                text-shadow: 0 0 20px #ffffff, 0 0 30px #ffffff;
+                opacity: 0.5;
+            }
+        }
+        #ingredientsList {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        #ingredientsList li {
+            margin: 5px 0;
+            font-style: italic;
+            cursor: pointer;
+        }
+        #ingredientsList li.selected {
+            background-color: #ffcc00;
+            color: #000;
+            font-weight: bold;
+            padding: 5px;
+            border-radius: 5px;
+}
+
+        button {
+            margin: 10px;
+            padding: 12px 24px;
+            font-size: 1em;
+            background-color: #ffcc00;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #ffd633;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1><b>Welcome to the Magical Spell Generator!!</b></h1>
+
+    <div id="spellArea">🪄 Your spell will appear here...</div>
+    <div id="patronus"></div>
+
+    <button id="generateButton">Generate Spell</button>
+    <button id="resetButton">Reset</button>
+
+    <ul id="ingredientsList">
+        <li>Mandrake Root</li>
+        <li>Unicorn Hair</li>
+        <li>Dragon Heartstring</li>
+        <li>Moonstone</li>
+        <li>Gillyweed</li>
+        <li>Thestral Feather</li>
+    </ul>
+
+    <script>
+        const spellArea = document.getElementById('spellArea');
+        const patronus = document.getElementById('patronus');
+        const generateButton = document.getElementById('generateButton');
+        const resetButton = document.getElementById('resetButton');
+        const ingredients = document.querySelectorAll('#ingredientsList li');
+
+        const spells = [
+        "Expelliarmus", "Lumos", "Alohomora", "Wingardium Leviosa",
+        "Stupefy", "Accio", "Obliviate", "Expecto Patronum",
+        "Protego", "Rictusempra"
+    ];
+
+    const wands = [
+        "Holly with Phoenix Feather",
+        "Yew with Dragon Heartstring",
+        "Elder with Thestral Hair",
+        "Ash with Unicorn Hair",
+        "Willow with Veela Hair"
+    ];
+
+    const patronuses = [
+        "🦌 Stag", "🦦 Otter", "🦉 Owl", "🐈 Cat", "🦢 Swan", "🐕 Dog"
+    ];
+
+    function getRandomItem(list) {
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function getSelectedIngredient() {
+        const selected = Array.from(ingredients).find(li =>
+            li.classList.contains("selected")
+        );
+        return selected ? selected.textContent : null;
+    }
+
+    generateButton.addEventListener("click", () => {
+        const ingr = getSelectedIngredient();
+
+        if (!ingr) {
+            spellArea.textContent = "Please select an ingredient!";
+            return;
+        }
+
+        const spell = getRandomItem(spells);
+        const wand = getRandomItem(wands);
+        const patron = getRandomItem(patronuses);
+
+        spellArea.innerHTML =
+            `✨ Your Spell: <b>${spell}</b><br>` +
+            `🪄 Wand Core: <b>${wand}</b><br>` +
+            `🧪 Ingredient: <b>${ingr}</b>`;
+
+        patronus.textContent = `Your Patronus: ${patron}`;
+    });
+
+    resetButton.addEventListener("click", () => {
+        spellArea.textContent = "Your spell will appear here...";
+        patronus.textContent = "";
+        ingredients.forEach(li => li.classList.remove("selected"));
+    });
+
+    ingredients.forEach(li => {
+        li.addEventListener("click", () => {
+            ingredients.forEach(i => i.classList.remove("selected"));
+            li.classList.add("selected");
+        });
+    });
+
+    </script>
+    
+</body>
+</html>
